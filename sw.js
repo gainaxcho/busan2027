@@ -1,4 +1,4 @@
-const CACHE_NAME = "busan-pwa-v2";
+const CACHE_NAME = "busan-pwa-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -27,14 +27,27 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   const url = event.request.url;
-  // Cache-first for app shell & visited map tiles so offline viewing works smoothly
-  if (
-    event.request.method === "GET" &&
-    (url.startsWith(self.location.origin) ||
-      url.includes("unpkg.com/leaflet") ||
-      url.includes("basemaps.cartocdn.com"))
-  ) {
+
+  // Network-first for HTML pages so updates on GitHub Pages appear immediately
+  if (event.request.mode === "navigate" || url.endsWith("/index.html") || url.endsWith("/")) {
+    event.respondWith(
+      fetch(event.request)
+        .then((resp) => {
+          if (resp && resp.status === 200) {
+            const copy = resp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return resp;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Cache-first for static app assets and Leaflet library
+  if (url.startsWith(self.location.origin) || url.includes("unpkg.com/leaflet")) {
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;

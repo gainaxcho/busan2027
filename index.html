@@ -691,16 +691,30 @@
     let userLocMarker = null;
 
     const map = L.map("map", { zoomControl: true }).setView([35.138, 129.095], 12);
-    const osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      maxZoom: 19
-    });
-    const esriStreetLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+    const esriStreetEn = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
       attribution: 'Tiles &copy; Esri',
       maxZoom: 19
     });
-    osmLayer.addTo(map);
-    L.control.layers({ "OpenStreetMap": osmLayer, "Esri 街道圖": esriStreetLayer }, null, { position: "topright" }).addTo(map);
+    const esriTopoEn = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 19
+    });
+    const googleEn = L.tileLayer("https://mt{s}.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}", {
+      subdomains: ["0", "1", "2", "3"],
+      attribution: '&copy; Google Maps',
+      maxZoom: 20
+    });
+    const osmLocal = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19
+    });
+    esriStreetEn.addTo(map);
+    L.control.layers({
+      "Esri Street (English)": esriStreetEn,
+      "Esri Topo (English)": esriTopoEn,
+      "Google Maps (English)": googleEn,
+      "OpenStreetMap (Korean)": osmLocal
+    }, null, { position: "topright" }).addTo(map);
 
     const markersLayer = L.layerGroup().addTo(map);
     const routesLayer = L.layerGroup().addTo(map);

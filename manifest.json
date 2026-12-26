@@ -1,0 +1,25 @@
+{
+  "name": "釜山 7 天 6 夜行程地圖",
+  "short_name": "釜山行程",
+  "description": "2027 釜山旅遊行程互動地圖，支援 Naver / Google 一鍵導航與離線隨身筆記",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#0e7490",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

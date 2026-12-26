@@ -468,7 +468,6 @@
       }
       .map-wrap { height: 52%; }
 
-      /* View mode classes on mobile */
       body.mode-map .sidebar { display: none; }
       body.mode-map .map-wrap { height: 100%; }
 
@@ -588,7 +587,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const STORAGE_KEY = "busan_pwa_itinerary_v2";
+    const STORAGE_KEY = "busan_pwa_itinerary_v3";
     const NOTES_KEY = "busan_pwa_notes_v2";
     const CHECK_KEY = "busan_pwa_checklist_v2";
 
@@ -615,54 +614,54 @@
       {
         day: 1, date: "2027/1/28", label: "Day 1 · 1/28 抵達釜山",
         stops: [
-          { id: "d1-1", type: "airport", name: "金海國際機場 (PUS)", krName: "김해국제공항", time: "抵達日", note: "試算表備註：機場｜入境後搭輕軌轉地鐵或計程車前往南浦區", lat: 35.179554, lng: 128.938222 },
-          { id: "d1-2", type: "hotel", name: "飯店（南浦洞預定區）", krName: "남포동", time: "入住 Check-in", note: "試算表欄位：飯店｜點下方「✏️ 編輯」可填入確切飯店與韓文地址", lat: 35.0985, lng: 129.0305 }
+          { id: "d1-1", type: "airport", name: "金海國際機場 (PUS)", krName: "김해국제공항", time: "抵達日", note: "試算表備註：機場｜入境後搭輕軌轉地鐵或計程車前往南浦區飯店", lat: 35.179554, lng: 128.938222 },
+          { id: "d1-2", type: "hotel", name: "Hotel Forêt Premier Nampo（南浦弗萊特普瑞米爾飯店）", krName: "호텔 포레 프리미어 남포", time: "入住 Check-in（15:00 起）", note: "54-1 Gudeok-ro, Jung-gu, Busan（부산 중구 구덕로 54-1）｜步行可達札嘎其站與光復路", lat: 35.0983684, lng: 129.0297666, gmapUrl: "https://maps.app.goo.gl/VJMHk1eWVCRTbv74A?g_st=ic" }
         ]
       },
       {
         day: 2, date: "2027/1/29", label: "Day 2 · 1/29 南浦洞經典",
         stops: [
-          { id: "d2-1", type: "spot", name: "光復路時尚街", krName: "광복로 패션거리", time: "建議 10:30 - 12:00", note: "南浦洞主要逛街商圈（約 10:00-22:00）", lat: 35.0991, lng: 129.0315 },
-          { id: "d2-2", type: "spot", name: "札嘎其市場", krName: "자갈치시장", time: "建議 12:30 - 14:30", note: "韓國最大海鮮市場（約 05:00-22:00）", lat: 35.0966, lng: 129.0306 },
-          { id: "d2-3", type: "spot", name: "釜山塔（龍頭山公園）", krName: "부산타워", time: "建議 15:30 - 17:30", note: "俯瞰釜山港與市景（10:00-22:00）", lat: 35.1012, lng: 129.0324 },
-          { id: "d2-4", type: "spot", name: "BIFF 廣場", krName: "BIFF 광장", time: "建議 18:00 - 20:00", note: "黑糖堅果糖餅與各式釜山街頭小吃", lat: 35.0988, lng: 129.0268 },
-          { id: "d2-5", type: "hotel", name: "飯店1（南浦洞周邊）", krName: "남포동", time: "返回休息", note: "試算表欄位：飯店1｜點擊「✏️ 編輯」填入實際飯店", lat: 35.0975, lng: 129.0290 }
+          { id: "d2-1", type: "spot", name: "光復路時尚街", krName: "광복로 패션거리", time: "建議 10:30 - 12:00", note: "南浦洞主要逛街商圈（約 10:00-22:00）", lat: 35.0991, lng: 129.0315, gmapUrl: "https://maps.app.goo.gl/qK1zDQEfFhSKKwqD7?g_st=ic" },
+          { id: "d2-2", type: "spot", name: "札嘎其市場", krName: "자갈치시장", time: "建議 12:30 - 14:30", note: "韓國最大海鮮市場（約 05:00-22:00）", lat: 35.0966, lng: 129.0306, gmapUrl: "https://maps.app.goo.gl/Y4PNkxN9ojBZPy9PA?g_st=ic" },
+          { id: "d2-3", type: "spot", name: "釜山塔（龍頭山公園）", krName: "부산타워", time: "建議 15:30 - 17:30", note: "俯瞰釜山港與市景（10:00-22:00）", lat: 35.1012, lng: 129.0324, gmapUrl: "https://maps.app.goo.gl/wJdVuFv6GAfJbs7f8?g_st=ic" },
+          { id: "d2-4", type: "spot", name: "BIFF 廣場", krName: "BIFF 광장", time: "建議 18:00 - 20:00", note: "黑糖堅果糖餅與各式釜山街頭小吃", lat: 35.0988, lng: 129.0268, gmapUrl: "https://maps.app.goo.gl/zCnMqmbXvmoLSV7H7?g_st=ic" },
+          { id: "d2-5", type: "hotel", name: "Hotel Forêt Premier Nampo（續住）", krName: "호텔 포레 프리미어 남포", time: "返回休息", note: "試算表：飯店1｜54-1 Gudeok-ro, Jung-gu, Busan（부산 중구 구덕로 54-1）", lat: 35.0983684, lng: 129.0297666, gmapUrl: "https://maps.app.goo.gl/VJMHk1eWVCRTbv74A?g_st=ic" }
         ]
       },
       {
         day: 3, date: "2027/1/30", label: "Day 3 · 1/30 南浦與松島",
         stops: [
-          { id: "d3-1", type: "spot", name: "甘川洞文化村", krName: "감천문화마을", time: "建議 09:30 - 12:00", note: "試算表備註：南浦｜彩色階梯聚落與小王子必拍點", lat: 35.0975, lng: 129.0106 },
-          { id: "d3-2", type: "spot", name: "Songdo Bay Station（松島海上纜車）", krName: "송도해상케이블카 송도베이스테이션", time: "建議 13:30 - 16:00", note: "試算表：Song do Bay staytion｜水晶車廂跨海纜車（09:00-20:00）", lat: 35.0756, lng: 129.0235 },
-          { id: "d3-3", type: "spot", name: "富平罐頭市場", krName: "부평깡통시장", time: "建議 17:30 - 19:30", note: "傳統市場與夜市（夜市 19:30 起最熱鬧）", lat: 35.1018, lng: 129.0258 },
-          { id: "d3-4", type: "hotel", name: "飯店4* 4（海雲台預定區）", krName: "해운대", time: "入住 Check-in", note: "試算表欄位：飯店4* 4｜移宿海雲台方便隔日行程", lat: 35.1605, lng: 129.1605 }
+          { id: "d3-1", type: "spot", name: "甘川洞文化村", krName: "감천문화마을", time: "建議 09:30 - 12:00", note: "試算表備註：南浦｜彩色階梯聚落與小王子必拍點", lat: 35.0975, lng: 129.0106, gmapUrl: "https://maps.app.goo.gl/Rg6e6vu6LK6voAaf8?g_st=ic" },
+          { id: "d3-2", type: "spot", name: "Songdo Bay Station（松島海上纜車）", krName: "송도해상케이블카 송도베이스테이션", time: "建議 13:30 - 16:00", note: "試算表：Song do Bay staytion｜水晶車廂跨海纜車（09:00-20:00）", lat: 35.0756, lng: 129.0235, gmapUrl: "https://maps.app.goo.gl/eD4fXLXcWrD9te217?g_st=ic" },
+          { id: "d3-3", type: "spot", name: "富平罐頭市場", krName: "부평깡통시장", time: "建議 17:30 - 19:30", note: "傳統市場與夜市（夜市 19:30 起最熱鬧）", lat: 35.1018, lng: 129.0258, gmapUrl: "https://maps.app.goo.gl/QARhtETX4E9wGWPg7?g_st=ic" },
+          { id: "d3-4", type: "hotel", name: "Park Hyatt Busan（釜山柏悅酒店）", krName: "파크 하얏트 부산", time: "入住 Check-in", note: "試算表：飯店4* 4｜51 Marine city 1-ro, Haeundae-gu, Busan（부산 해운대구 마린시티1로 51）", lat: 35.1566740, lng: 129.1420100, gmapUrl: "https://maps.app.goo.gl/wkttQPvLpbU4eCJ79?g_st=ic" }
         ]
       },
       {
         day: 4, date: "2027/1/31", label: "Day 4 · 1/31 海雲台海岸",
         stops: [
-          { id: "d4-1", type: "spot", name: "海雲台藍線公園（尾浦站）", krName: "해운대 블루라인파크 미포정거장", time: "建議 09:30 - 11:30", note: "試算表備註：海雲台｜建議提前線上預訂天空膠囊列車", lat: 35.1586, lng: 129.1705 },
-          { id: "d4-2", type: "spot", name: "海雲台海灘", krName: "해운대해수욕장", time: "建議 12:00 - 13:30", note: "釜山代表性沙灘與海岸步道", lat: 35.1587, lng: 129.1604 },
-          { id: "d4-3", type: "spot", name: "SEA LIFE 釜山水族館", krName: "씨라이프 부산아쿠아리움", time: "建議 14:00 - 16:00", note: "海雲台沙灘旁海底隧道水族館（10:00-19:00）", lat: 35.1593, lng: 129.1610 },
-          { id: "d4-4", type: "spot", name: "釜山 X the SKY", krName: "부산 엑스더스카이", time: "建議 17:00 - 19:00", note: "LCT 98-100 樓高空觀景台，傍晚看夕陽夜景最美", lat: 35.1600, lng: 129.1695 },
-          { id: "d4-5", type: "hotel", name: "飯店4* 4（海雲台續住）", krName: "해운대", time: "返回休息", note: "試算表欄位：飯店4* 4｜點擊「✏️ 編輯」填入實際飯店", lat: 35.1605, lng: 129.1605 }
+          { id: "d4-1", type: "spot", name: "海雲台藍線公園（尾浦站）", krName: "해운대 블루라인파크 미포정거장", time: "建議 09:30 - 11:30", note: "試算表備註：海雲台｜13 Dalmaji-gil 62beon-gil｜建議提前線上預訂天空膠囊列車（09:00-20:30）", lat: 35.1586, lng: 129.1705, gmapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x35688d0b5b18d27d:0x480a23d5aa9e1f0f" },
+          { id: "d4-2", type: "spot", name: "海雲台海灘", krName: "해운대해수욕장", time: "建議 12:00 - 13:30", note: "釜山代表性沙灘與海岸步道", lat: 35.1587, lng: 129.1604, gmapUrl: "https://maps.app.goo.gl/rQc7C92f8yNDJuVs8?g_st=ic" },
+          { id: "d4-3", type: "spot", name: "SEA LIFE 釜山水族館", krName: "씨라이프 부산아쿠아리움", time: "建議 14:00 - 16:00", note: "海雲台沙灘旁海底隧道水族館（10:00-19:00）", lat: 35.1593, lng: 129.1610, gmapUrl: "https://maps.app.goo.gl/MB5qjwTnMWgmsB1v8?g_st=ic" },
+          { id: "d4-4", type: "spot", name: "釜山 X the SKY", krName: "부산 엑스더스카이", time: "建議 17:00 - 19:00", note: "LCT 98-100 樓高空觀景台，傍晚看夕陽夜景最美", lat: 35.1600, lng: 129.1695, gmapUrl: "https://maps.app.goo.gl/E42gyv182m98kBkv8?g_st=ic" },
+          { id: "d4-5", type: "hotel", name: "Park Hyatt Busan（續住）", krName: "파크 하얏트 부산", time: "返回休息", note: "試算表：飯店4* 4｜51 Marine city 1-ro, Haeundae-gu, Busan（부산 해운대구 마린시티1로 51）", lat: 35.1566740, lng: 129.1420100, gmapUrl: "https://maps.app.goo.gl/wkttQPvLpbU4eCJ79?g_st=ic" }
         ]
       },
       {
         day: 5, date: "2027/2/1", label: "Day 5 · 2/1 購物日",
         stops: [
-          { id: "d5-1", type: "spot", name: "Lotte Premium Outlets（東釜山店）", krName: "롯데프리미엄아울렛 동부산점", time: "建議 10:30 - 14:30", note: "希臘聖托里尼風格大型暢貨中心（10:30-21:00）", lat: 35.1932, lng: 129.2130 },
-          { id: "d5-2", type: "spot", name: "Centum City（新世界百貨）", krName: "신세계백화점 센텀시티점", time: "建議 15:30 - 19:30", note: "全球最大百貨公司，內有 Spa Land 汗蒸幕", lat: 35.1689, lng: 129.1296 },
-          { id: "d5-3", type: "hotel", name: "飯店（西面預定區）", krName: "서면", time: "入住 Check-in", note: "試算表欄位：飯店｜鄰近隔日西面市場與田浦咖啡街", lat: 35.1578, lng: 129.0592 }
+          { id: "d5-1", type: "spot", name: "Lotte Premium Outlets（東釜山店）", krName: "롯데프리미엄아울렛 동부산점", time: "建議 10:30 - 14:30", note: "希臘聖托里尼風格大型暢貨中心（10:30-21:00）", lat: 35.1932, lng: 129.2130, gmapUrl: "https://maps.app.goo.gl/t4SkDz3rfpFxmUr28?g_st=ic" },
+          { id: "d5-2", type: "spot", name: "Centum City（新世界百貨）", krName: "신세계백화점 센텀시티점", time: "建議 15:30 - 19:30", note: "全球最大百貨公司，內有 Spa Land 汗蒸幕", lat: 35.1689, lng: 129.1296, gmapUrl: "https://maps.app.goo.gl/HmEwzHaSaoe6xP1d7?g_st=ic" },
+          { id: "d5-3", type: "hotel", name: "Urbanstay Seomyeon（西面城市住宿）", krName: "어반스테이 서면", time: "入住 Check-in（16:00 起）", note: "752 Jungang-daero, Busanjin-gu, Busan（부산 부산진구 중앙대로 752 트루엘센트럴）", lat: 35.1593286, lng: 129.0609422, gmapUrl: "https://maps.app.goo.gl/FduV2T7xu12xj5D26?g_st=ic" }
         ]
       },
       {
         day: 6, date: "2027/2/2", label: "Day 6 · 2/2 西面與廣安里",
         stops: [
-          { id: "d6-1", type: "spot", name: "西面市場", krName: "서면시장", time: "建議 10:30 - 12:30", note: "豬肉湯飯一條街與在地傳統美食", lat: 35.1558, lng: 129.0583 },
-          { id: "d6-2", type: "spot", name: "田浦咖啡街", krName: "전포카페거리", time: "建議 13:30 - 16:00", note: "文青選物店與特色甜點咖啡館聚落", lat: 35.1554, lng: 129.0642 },
-          { id: "d6-3", type: "spot", name: "廣安海邊公園", krName: "광안리해수욕장", time: "建議 17:30 - 20:30", note: "欣賞廣安大橋點燈夜景與海邊散步", lat: 35.1532, lng: 129.1186 },
-          { id: "d6-4", type: "hotel", name: "飯店（西面續住）", krName: "서면", time: "返回休息", note: "試算表欄位：飯店｜點擊「✏️ 編輯」填入實際飯店", lat: 35.1578, lng: 129.0592 }
+          { id: "d6-1", type: "spot", name: "西面市場", krName: "서면시장", time: "建議 10:30 - 12:30", note: "豬肉湯飯一條街與在地傳統美食", lat: 35.1558, lng: 129.0583, gmapUrl: "https://maps.app.goo.gl/tUdRA7sF9E3NYFVHA?g_st=ic" },
+          { id: "d6-2", type: "spot", name: "田浦咖啡街", krName: "전포카페거리", time: "建議 13:30 - 16:00", note: "文青選物店與特色甜點咖啡館聚落", lat: 35.1554, lng: 129.0642, gmapUrl: "https://maps.app.goo.gl/w3GVhWyvHAwaGgqb7?g_st=ic" },
+          { id: "d6-3", type: "spot", name: "廣安海邊公園", krName: "광안리해수욕장", time: "建議 17:30 - 20:30", note: "欣賞廣安大橋點燈夜景與海邊散步", lat: 35.1532, lng: 129.1186, gmapUrl: "https://maps.app.goo.gl/oSsfAaavZKWvh7AR6?g_st=ic" },
+          { id: "d6-4", type: "hotel", name: "Urbanstay Seomyeon（續住）", krName: "어반스테이 서면", time: "返回休息", note: "752 Jungang-daero, Busanjin-gu, Busan（부산 부산진구 중앙대로 752 트루엘센트럴）", lat: 35.1593286, lng: 129.0609422, gmapUrl: "https://maps.app.goo.gl/FduV2T7xu12xj5D26?g_st=ic" }
         ]
       },
       {
@@ -728,7 +727,7 @@
       const gmapQuery = encodeURIComponent((stop.krName || stop.name) + " Busan");
       return {
         naver: `https://map.naver.com/p/search/${naverQuery}`,
-        gmap: `https://www.google.com/maps/search/?api=1&query=${gmapQuery}`
+        gmap: stop.gmapUrl || `https://www.google.com/maps/search/?api=1&query=${gmapQuery}`
       };
     }
 
@@ -848,7 +847,6 @@
             selectedStopId = stop.id;
             document.querySelectorAll(".stop-card").forEach(c => c.classList.remove("selected"));
             card.classList.add("selected");
-            // If in list-only mode on mobile, switch to split so user sees the map pin
             if (document.body.classList.contains("mode-list") && window.innerWidth <= 820) {
               setMobileMode("split");
             }
